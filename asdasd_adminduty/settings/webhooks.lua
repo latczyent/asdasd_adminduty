@@ -1,0 +1,4 @@
+Config.Webhooks = {
+  ['DUTY'] = '',
+  ['FUNCTIONS'] = '',
+}

@@ -1,0 +1,588 @@
+:root {
+  --primary: rgb(25, 25, 25);
+  --secondary: rgba(32, 32, 32, 0.9);
+  --icons: rgb(85, 85, 85);
+  --hover: rgba(60, 60, 60, 0.9);
+  --text: white;
+  --switchon: #70fc9383;
+  --adminicon: #70fc9383;
+}
+
+body {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: bold;
+  user-select: none;
+  overflow: hidden;
+}
+
+.dutytimeadmin {
+  position: relative;
+  top: 8vh;
+  background-color: #030303;
+  width: 100%;
+  margin-top: 2vh;
+  height: 4vh;
+}
+
+.page {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.header button {
+  font-family: 'Barlow Condensed', sans-serif;
+  border: none;
+  outline: none;
+  appearance: none;
+  position: relative;
+  color: var(--text);
+  background-color: var(--secondary);
+  padding: 1.2vw;
+  padding-bottom: 1.0vw;
+  padding-top: 1.0vw;
+  border-radius: 0.2vw;
+  overflow: hidden;
+}
+
+.pagebuttons i {
+  position: absolute;
+  font-size: 2vw;
+}
+
+.header button:hover {
+  cursor: pointer;
+  background-color: var(--hover);
+}
+
+.header {
+  margin-top: 1%;
+  margin-left: 1%;
+}
+
+.header button i {
+  position: absolute;
+  color: var(--icons);
+  font-size: 2vw;
+  transition: all 0.5s;
+  margin-left: -5%;
+  margin-top: 10%;
+}
+
+.header button:hover i {
+  margin-left: -10%;
+  margin-top: 5%;
+}
+
+.header button span {
+  position: relative;
+  font-size: 1.0vw;
+  z-index: 1;
+}
+
+.adminbox {
+  display: none;
+  position: absolute;
+  width: 50vw;
+  height: 30vw;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  border-radius: 0.5vh;
+  background-color: var(--primary);
+  box-shadow: 0px 0px 30px #0c0c0c60;
+}
+
+.players {
+  margin-top: 1%;
+  height: 85%;
+}
+
+.manageplayer-bg {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(2px);
+  z-index: 1;
+}
+
+.manageplayer {
+  display: none;
+  z-index: 2;
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translate(50%, -50%);
+  background-color: var(--secondary);
+  width: 20vw;
+  height: 15vw;
+  border-radius: 0.2vw;
+  color: var(--text);
+}
+
+.manageplayer .header {
+  position: relative;
+  width: 98%;
+  height: 25%;
+  background-color: var(--primary);
+  border-radius: 0.2vw;
+}
+
+.player-interactions {
+  position: relative;
+  width: 97.5%;
+  height: 32%;
+  left: 0.25vw;
+}
+
+.interact-button {
+  float: left;
+  color: white;
+  font-weight: normal;
+  font-size: 0.7vw;
+  width: fit-content;
+  background-color: var(--primary);
+  padding: 0.5vw;
+  border-radius: 0.2vw;
+  margin-top: 0.2vw;
+  margin-left: 0.2vw;
+} .interact-button:hover {
+  background-color: var(--hover);
+  cursor: pointer;
+}
+
+.interact-button span {
+  padding: 0.2vw;
+  padding-left: 0.3vw;
+  padding-right: 0.3vw;
+  border-radius: 0.2vw;
+  background-color: rgb(75, 161, 75);
+}
+
+.interact-button i {
+  color: var(--text)
+}
+
+.manageplayer-identifiers {
+  position: relative;
+  width: 100%;
+  height: 32.5%;
+}
+
+.interact-button-identifier {
+  color: white;
+  font-weight: normal;
+  font-size: 0.5vw;
+  width: 89.5%;
+  background-color: var(--primary);
+  padding: 0.5vw;
+  border-radius: 0.2vw;
+  margin-top: 0.2vw;
+  margin-left: 0.5vw;
+} .interact-button-identifier:hover {
+  background-color: var(--hover);
+  cursor: pointer;
+}
+
+.interact-button-identifier span {
+  padding: 0.2vw;
+  padding-left: 0.3vw;
+  padding-right: 0.3vw;
+  border-radius: 0.2vw;
+  background-color: rgb(75, 161, 75);
+}
+
+.interact-button-identifier i {
+  color: var(--text)
+}
+
+.identifier {
+  user-select: all;
+  float: right;
+}
+
+.playerlist {
+  position: absolute;
+  width: 100%;
+  height: 85%;
+  border-radius: 0.5vh;
+  overflow: auto;
+}
+
+#searchbar {
+  position: absolute;
+  border: none;
+  outline: none;
+  color: var(--text);
+  background-color: var(--secondary);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7vw;
+  padding-left: 0.5vw;
+  width: 8vw;
+  height: 2vw;
+  border-radius: 0.2vw;
+  top: -3.2vw;
+  right: 0.55vw;
+}
+
+#playerlisttext {
+  position: absolute;
+  top: -2vh;
+  color: var(--text);
+  font-size: 0.8vw;
+}
+
+.playerinlist {
+  position: relative;
+  float: left;
+  margin-left: 0.5vw;
+  margin-top: 0.5vw;
+  color: var(--text);
+  width: 10vw;
+  height: 4vw;
+  background-color: var(--secondary);
+  border-radius: 0.2vw;
+  text-align: center;
+  overflow: hidden;
+}
+
+.listofplayer {
+  overflow: auto;
+}
+
+.playerinlist:hover {
+  background-color: var(--hover);
+  cursor: pointer;
+}
+
+.playerinfos {
+  position: absolute;
+  top: 0.95vw;
+  left: 3.75vw;
+  text-align: left;
+  font-size: 0.6vw;
+  font-weight: normal;
+}
+
+.playerinlist i, .manageplayer .header i {
+  position: absolute;
+  left: 0.75vw;
+  top: 0.75vw;
+  font-size: 2.5vw;
+  color: var(--icons)
+}
+
+.dutybutton {
+    display: none;
+    position: absolute;
+    width: 1vw;
+    height: 2.5vw;
+    top: 50%;
+    right: 50%;
+    transform: translate(-50%, -50%);
+    padding: 1vw;
+    padding-left: 8vw;
+    padding-right: 8vw;
+    background-color: var(--primary);
+    border-radius: 0.3vw;
+    transition: all 0.8s;
+    z-index: 9;
+	  opacity: 1.0;
+    overflow: hidden;
+}
+
+.dutybutton i {
+  position: absolute;
+  color: var(--icons);
+  font-size: 4vw;
+  right: -5%;
+  top: 30%;
+  transition: all 0.5s;
+}
+
+.dutytext {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translate(0%, -50%);
+  font-size: 1.0vw;
+  color: var(--text);
+}
+
+.dutybutton:hover {
+  cursor: pointer;
+} 
+.dutybutton:hover i {
+  top: 15%;
+  right: 0%;
+}
+
+.adminbuttons {
+    position: absolute;
+    width: 0;
+    top: 2vw;
+    left: 2vw;
+    font-size: 1vw;
+    bottom: 0;
+}
+
+.admincommands {
+    position: absolute;
+    width: 40%;
+    height: 70%;
+    top: 2vw;
+    right: 2vw;
+    font-size: 1vw;
+}
+
+.command {
+  margin-top: 2%;
+  color: white;
+  font-size: 0.8vw;
+  font-weight: normal;
+  background-color: var(--secondary);
+  padding: 0.5vw;
+  border-radius: 0.2vw;
+}
+
+.command span {
+  padding: 0.15vw;
+  padding-left: 0.3vw;
+  padding-right: 0.35vw;
+  border-radius: 0.2vw;
+  background-color: rgb(76, 179, 110);
+}
+
+.infos {
+  overflow: auto;
+  height: 84.5%;
+  margin-top: 1%;
+}
+
+.myinfos {
+    position: relative;
+    width: 100%;
+    min-height: 30%;
+}
+
+.infos-label {
+  color: white;
+  font-size: 1.2vw;
+  font-weight: normal;
+  margin-top: 5%;
+  margin-left: 5%;
+}
+
+.myinfos-container {
+  position: relative;
+  left: 24.5%;
+  width: fit-content;
+  background: var(--secondary);
+  padding: 4%;
+  min-width: 40%;
+  border-radius: 0.2vw;
+}
+
+.stat {
+  font-size: 0.8vw;
+  margin-top: 0.5%;
+  color: white;
+  font-weight: normal;
+}
+
+.admin {
+  display: inline-block;
+  width: fit-content;
+  background: var(--primary);
+  margin: 0.5%;
+  padding: 1%;
+  padding-left: 3%;
+  padding-right: 3%;
+  color: white;
+  font-size: 0.8vw;
+  font-weight: normal;
+  border-radius: 0.2vw;
+}
+
+.admin:hover {
+  background: var(--hover);
+}
+
+.admin i {
+  color: var(--adminicon)
+}
+
+.adminlist {
+  position: relative;
+  padding: 1%;
+  min-width: 46%;
+  max-width: 46%;
+  min-height: 5vw;
+}
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 3.2vw;
+    height: 1.75vw;
+    margin-top: 0.5vw;
+  }
+  
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--secondary);
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 0.2vw;
+  }
+
+  .sliderlabel {
+    color: var(--text);
+    position: absolute;
+    width: max-content;
+    left: 4vw;
+    top: 0.5vw;
+    font-weight: normal;
+}
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 1.35vw;
+    width: 1.35vw;
+    left: 0.25vw;
+    bottom: 0.19vw;
+    background-color: rgba(77, 77, 77, 0.5);
+    -webkit-transition: .4s;
+    transition: .4s;
+    border-radius: 0.2vw;
+  }
+  
+  input:checked + .slider {
+    background-color: var(--switchon);
+  }
+
+  input:checked + .slider:before {
+    background-color: var(--text);
+  }
+  
+  input:checked + .slider:before {
+    -webkit-transform: translateX(1.375vw);
+    -ms-transform: translateX(1.375vw);
+    transform: translateX(1.375vw);
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .character-info-panel {
+    display: none;
+    position: absolute;
+    top: 50%; right: 41%;
+    transform: translate(50%,-50%);
+    width: 13vw;
+    height: fit-content;
+    padding-top: 0.5vw;
+    padding-bottom: 0.5vw;
+    border-radius: 0.2vw;
+    background-color: var(--primary);
+  }
+
+  .character-info-panel span {
+    padding: 0.15vw;
+    padding-left: 0.3vw;
+    padding-right: 0.35vw;
+    border-radius: 0.2vw;
+    background-color: rgb(76, 179, 110);
+  }
+
+  .character-info-instruction {
+    color: var(--text);
+    font-size: 0.6vw;
+    font-weight: normal;
+    text-align: center;
+    padding-bottom: 0.25vw;
+  }
+
+  .character-info-panel i {
+    position: relative;
+    font-size: 2vw;
+    color: var(--icons);
+    left: 4%;
+    padding-bottom: 2.0vw;
+  }
+
+  .character-info-panel-infos {
+    position: absolute;
+    top: 7.5%;
+    left: 27.5%;
+    font-weight: normal;
+    font-size: 0.6vw;
+    color: var(--text);
+    text-align: left;
+    width: 67.5%;
+  }
+
+  .character-healthbar {
+    position: absolute;
+    margin-top: 5%;
+    width: 100%;
+    height: 12.5%;
+    border-radius: 0.05vw;
+    background-color: rgb(50, 50, 50);
+    overflow: hidden;
+  }
+  
+  .character-healthinbar {
+    position: relative;
+    background-color: rgb(194, 88, 88);
+    height: 100%;
+    width: 0%;
+    min-width: 1%;
+  }
+
+  .character-shieldbar {
+    position: absolute;
+    margin-top: 10%;
+    width: 100%;
+    height: 12.5%;
+    border-radius: 0.05vw;
+    background-color: rgb(50, 50, 50);
+    overflow: hidden;
+  }
+  
+  .character-shieldinbar {
+    position: relative;
+    background-color: rgb(32, 32, 32);
+    height: 100%;
+    width: 0%;
+    min-width: 1%;
+  }
+
+  .target-crosshair {
+    display: none;
+    position: absolute;
+    top: 50%; right: 50%;
+    transform: translate(50%,-50%);
+    width: 0.3vw;
+    height: 0.3vw;
+    border-radius: 100%;
+    background-color: rgb(83, 216, 83);
+  }
